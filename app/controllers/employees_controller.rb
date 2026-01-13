@@ -1,5 +1,5 @@
 class EmployeesController < ApplicationController
-  before_action :set_employee, only: %i[show update destroy]
+  before_action :set_employee, only: %i[show update destroy salary]
 
   def index
     employees = Employee.all
@@ -33,6 +33,15 @@ class EmployeesController < ApplicationController
     head :no_content
   end
 
+  def salary
+    result = SalaryCalculator.call(@employee)
+
+    render json: {
+      gross_salary: result.gross_salary,
+      deduction: result.deduction,
+      net_salary: result.net_salary
+    }, status: :ok
+  end
 
   private
 
