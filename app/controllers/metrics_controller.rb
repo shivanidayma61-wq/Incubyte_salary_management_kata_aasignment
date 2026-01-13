@@ -13,4 +13,17 @@ class MetricsController < ApplicationController
       average_salary: employees.average(:salary).to_f.round(2)
     }, status: :ok
   end
+
+  def job_title
+    employees = Employee.where(job_title: params[:job_title])
+
+    if employees.empty?
+      return render json: { error: "No employees found for job title" }, status: :not_found
+    end
+
+    render json: {
+      job_title: params[:job_title],
+      average_salary: employees.average(:salary).to_f.round(2)
+    }, status: :ok
+  end
 end
