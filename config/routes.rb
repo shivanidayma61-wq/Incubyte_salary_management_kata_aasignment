@@ -4,4 +4,5 @@ Rails.application.routes.draw do
       get :salary
     end
   end
+  get "/metrics/country/:country", to: "metrics#country"
 end

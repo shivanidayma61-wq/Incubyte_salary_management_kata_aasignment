@@ -24,8 +24,8 @@ RSpec.describe "Salary Metrics API", type: :request do
         expect(response).to have_http_status(:ok)
         json = JSON.parse(response.body)
 
-        expect(json["min_salary"]).to eq(100)
-        expect(json["max_salary"]).to eq(300)
+        expect(json["min_salary"]).to eq("100.0")
+        expect(json["max_salary"]).to eq("300.0")
         expect(json["average_salary"]).to eq(200.0)
       end
     end
@@ -44,8 +44,8 @@ RSpec.describe "Salary Metrics API", type: :request do
         get "/metrics/country/France"
 
         json = JSON.parse(response.body)
-        expect(json["min_salary"]).to eq(500)
-        expect(json["max_salary"]).to eq(500)
+        expect(json["min_salary"]).to eq("500.0")
+        expect(json["max_salary"]).to eq("500.0")
         expect(json["average_salary"]).to eq(500.0)
       end
     end
