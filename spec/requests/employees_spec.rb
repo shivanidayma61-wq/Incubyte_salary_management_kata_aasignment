@@ -41,6 +41,19 @@ RSpec.describe "Employees API", type: :request do
       json = JSON.parse(response.body)
       expect(json.length).to eq(1)
     end
+
+    context "when there are no employees" do
+      it "returns an empty list" do
+        Employee.delete_all
+
+        get "/employees"
+
+        expect(response).to have_http_status(:ok)
+        json = JSON.parse(response.body)
+        expect(json).to be_an(Array)
+        expect(json.length).to eq(0)
+      end
+    end
   end
 
   # ---------------- SHOW ----------------
@@ -119,6 +132,20 @@ RSpec.describe "Employees API", type: :request do
       }.to change(Employee, :count).by(-1)
 
       expect(response).to have_http_status(:no_content)
+    end
+
+    context "when employee does not exist" do
+      it "returns not found and does not change count" do
+        Employee.delete_all
+
+        expect {
+          delete "/employees/999999"
+        }.not_to change(Employee, :count)
+
+        expect(response).to have_http_status(:not_found)
+        json = JSON.parse(response.body)
+        expect(json["error"]).to eq("Employee not found")
+      end
     end
   end
 

@@ -29,8 +29,12 @@ class EmployeesController < ApplicationController
   end
 
   def destroy
-    @employee.destroy
-    head :no_content
+    if @employee
+      @employee.destroy
+      head :no_content
+    else
+      render json: { error: "Employee not found" }, status: :not_found
+    end
   end
 
   def salary
